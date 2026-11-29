@@ -178,10 +178,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       activeUsers: 'Live Production',
     },
     website: {
-      badge: 'FULL-STACK ARCHITECTURE',
-      heading: 'HIGH-CONVERTING WEB PLATFORMS & PORTALS',
-      subtitle: 'Fast, secure, responsive web applications built with Next.js and modern API stacks.',
-      visitSite: 'Visit Website',
+      badge: 'LIVE WEB & E-COMMERCE ARCHITECTURE',
+      heading: 'HIGH-CONVERTING WEB PLATFORMS & STORES',
+      subtitle: 'Fast, secure, responsive web applications and digital commerce storefronts built for real users.',
+      visitSite: 'Visit Live Site',
       preview: 'Live Preview',
     },
     hometown: {
@@ -297,10 +297,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       activeUsers: 'লাইভ প্রোডাকশন',
     },
     website: {
-      badge: 'ফুল-স্ট্যাক আর্কিটেকচার',
-      heading: 'আধুনিক ও প্রফেশনাল ওয়েব প্ল্যাটফর্ম',
-      subtitle: 'Next.js ও আধুনিক এপিআই দিয়ে তৈরি দ্রুতগতির, নিরাপদ ও এসইও-বান্ধব ওয়েব অ্যাপ্লিকেশন।',
-      visitSite: 'ওয়েবসাইট দেখুন',
+      badge: 'ওয়েব ও ই-কমার্স আর্কিটেকচার',
+      heading: 'হাই-কনভার্টিং ওয়েব প্ল্যাটফর্ম ও অনলাইন স্টোর',
+      subtitle: 'Next.js, আধুনিক এপিআই ও ই-কমার্স ইঞ্জিন দিয়ে তৈরি সুপারফাস্ট এবং নিরাপদ লাইভ ওয়েবসাইট।',
+      visitSite: 'লাইভ সাইট দেখুন',
       preview: 'লাইভ প্রিভিউ',
     },
     hometown: {

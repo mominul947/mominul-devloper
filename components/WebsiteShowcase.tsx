@@ -16,17 +16,148 @@ import {
   Box,
   Lock,
   ZoomIn,
+  ShoppingBag,
+  Car,
 } from 'lucide-react'
 import { FaAndroid } from 'react-icons/fa6'
 import { useLanguage } from '@/context/LanguageContext'
 
 type DeviceMode = '3d-studio' | 'phone' | 'laptop' | 'tablet'
 
+export interface WebsiteHighlight {
+  title: string
+  titleBn: string
+  desc: string
+  descBn: string
+}
+
+export interface WebsiteItem {
+  id: string
+  name: string
+  nameBn: string
+  brandTitle: string
+  brandTitleBn: string
+  tagline: string
+  taglineBn: string
+  category: string
+  categoryBn: string
+  url: string
+  displayUrl: string
+  badge: string
+  badgeBn: string
+  tabBadge: string
+  tabBadgeBn: string
+  icon: 'shopping' | 'travel'
+  accentColor: string
+  highlights: WebsiteHighlight[]
+}
+
+const websites: WebsiteItem[] = [
+  {
+    id: 'zenlook',
+    name: 'ZENLOOK',
+    nameBn: 'জেনলুক',
+    brandTitle: 'ZENLOOK E-COMMERCE PLATFORM',
+    brandTitleBn: 'জেনলুক ই-কমার্স প্ল্যাটফর্ম',
+    tagline:
+      'Contemporary Islamic lifestyle & premium menswear e-commerce store with seamless Cash on Delivery, dynamic variations, and LiteSpeed high-speed checkout.',
+    taglineBn:
+      'কনটেম্পোরারি ইসলামিক লাইফস্টাইল ও প্রিমিয়াম মেন্সওয়্যার ই-কমার্স স্টোর—ক্যাশ অন ডেলিভারি, ভ্যারিয়েশন সিলেক্টর ও সুপারফাস্ট চেকআউটসহ।',
+    category: 'Lifestyle & Contemporary Menswear',
+    categoryBn: 'লাইফস্টাইল ও প্রিমিয়াম ক্লোদিং',
+    url: 'https://zenlook.shop/',
+    displayUrl: 'zenlook.shop',
+    badge: 'NEW LAUNCH • LIVE E-COMMERCE',
+    badgeBn: 'নতুন ওয়েবসাইট • লাইভ স্টোর',
+    tabBadge: 'NEW',
+    tabBadgeBn: 'নতুন',
+    icon: 'shopping',
+    accentColor: '#10b981',
+    highlights: [
+      {
+        title: 'Full-Stack E-Commerce',
+        titleBn: 'আধুনিক ই-কমার্স আর্কিটেকচার',
+        desc: 'WooCommerce & custom PHP plugins engineered for high-conversion sales, real-time cart & inventory management.',
+        descBn: 'কাস্টম PHP প্লাগইন, হাই-কনভার্সন সেলস ও রিয়েল-টাইম ইনভেনটরি সম্বলিত শক্তিশালী আর্কিটেকচার।',
+      },
+      {
+        title: '100% Mobile Responsive',
+        titleBn: '১০০% মোবাইল অপটিমাইজড',
+        desc: 'Pixel-perfect UI tailored for smartphone shoppers with fluid touch galleries & responsive variation drawers.',
+        descBn: 'মোবাইল শপিংয়ের জন্য অপটিমাইজড ফ্লুইড টাচ গ্যালারি ও রেসপনসিভ ভ্যারিয়েশন প্যানেল।',
+      },
+      {
+        title: 'Instant Cash On Delivery',
+        titleBn: 'ক্যাশ অন ডেলিভারি ইঞ্জিন',
+        desc: 'One-page streamlined fast checkout with coupon logic, automated delivery calculations, and instant validation.',
+        descBn: 'ওয়ান-পেজ এক্সপ্রেস চেকআউট, প্রোমো কুপন ও অটোমেটেড সারা বাংলাদেশ ডেলিভারি হিসাব।',
+      },
+      {
+        title: 'LiteSpeed & Cloudflare CDN',
+        titleBn: 'ক্লাউডফ্লেয়ার ও লাইটস্পিড',
+        desc: 'Secured with Cloudflare SSL, LiteSpeed Edge Caching, and sub-second page delivery across Bangladesh & globally.',
+        descBn: 'ক্লাউডফ্লেয়ার SSL এনক্রিপশন, লাইটস্পিড এজ ক্যাশিং ও সাব-সেকেন্ড পেজ লোড পারফরম্যান্স।',
+      },
+    ],
+  },
+  {
+    id: 'carbook',
+    name: 'CARBOOK',
+    nameBn: 'কারবুক',
+    brandTitle: 'CARBOOK WEB PLATFORM',
+    brandTitleBn: 'কারবুক ওয়েব প্ল্যাটফর্ম',
+    tagline:
+      'Next.js & Node.js high-performance web platform for on-demand car rentals, intercity travel, and automated fare routing.',
+    taglineBn:
+      'অন-ডিমান্ড কার রেন্টাল এবং ইন্টারসিটি ভ্রমণের জন্য Next.js ও Node.js হাই-পারফরম্যান্স ওয়েব প্ল্যাটফর্ম।',
+    category: 'On-Demand Mobility & Car Rental',
+    categoryBn: 'অন-ডিমান্ড কার রেন্টাল ও ট্রাভেল',
+    url: 'https://www.carbookbd.com/',
+    displayUrl: 'carbookbd.com',
+    badge: 'ENTERPRISE • LIVE DEMO',
+    badgeBn: 'এন্টারপ্রাইজ • লাইভ ডেমো',
+    tabBadge: 'WEB',
+    tabBadgeBn: 'ওয়েব',
+    icon: 'travel',
+    accentColor: '#06b6d4',
+    highlights: [
+      {
+        title: 'Full-Stack Web',
+        titleBn: 'ফুল-স্ট্যাক ওয়েব',
+        desc: 'Next.js & Node.js high-performance web platform live on www.carbookbd.com with clean modular code.',
+        descBn: 'www.carbookbd.com-এ লাইভ Next.js ও Node.js হাই-পারফরম্যান্স ওয়েব পোর্টাল।',
+      },
+      {
+        title: '100% Responsive',
+        titleBn: '১০০% রেসপনসিভ',
+        desc: 'Pixel-perfect UI engineered for Desktop Laptop, Tablet iPad & Smartphones.',
+        descBn: 'ডেস্কটপ ল্যাপটপ, ট্যাবলেট আইপ্যাড ও স্মার্টফোনের জন্য অপটিমাইজড UI।',
+      },
+      {
+        title: 'Real-Time Engine',
+        titleBn: 'রিয়েল-টাইম ইঞ্জিন',
+        desc: 'Intercity car booking, multi-stop routing & automated rate calculation.',
+        descBn: 'ইন্টারসিটি কার বুকিং, মাল্টি-স্টপ রাউটিং ও অটোমেটেড ফেয়ার ক্যালকুলেশন।',
+      },
+      {
+        title: 'Cloud VPS Hosted',
+        titleBn: 'ক্লাউড VPS হোস্টেড',
+        desc: 'Secured with SSL, Nginx reverse proxy & 99.9% uptime cloud architecture.',
+        descBn: 'SSL এনক্রিপশন, Nginx রিভার্স প্রক্সি এবং ৯৯.৯% আপটাইম ক্লাউড ক্লাস্টার।',
+      },
+    ],
+  },
+]
+
 export default function WebsiteShowcase() {
+  const [selectedWebsiteId, setSelectedWebsiteId] = useState<string>('zenlook')
   const [activeMode, setActiveMode] = useState<DeviceMode>('3d-studio')
   const [iframeKey, setIframeKey] = useState<number>(0)
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const { language, t } = useLanguage()
+
+  const currentWebsite = websites.find((w) => w.id === selectedWebsiteId) || websites[0]
+  const liveUrl = currentWebsite.url
 
   // Dynamic Scale calculation for pixel-perfect non-clipped responsiveness
   const laptopRef = useRef<HTMLDivElement>(null)
@@ -41,7 +172,12 @@ export default function WebsiteShowcase() {
   const [studioPhoneScale, setStudioPhoneScale] = useState<number>(0.56)
   const [studioTabletScale, setStudioTabletScale] = useState<number>(0.34)
 
-  const liveUrl = 'https://www.carbookbd.com/'
+  const handleSelectWebsite = (id: string) => {
+    if (id === selectedWebsiteId) return
+    setSelectedWebsiteId(id)
+    setIsLoading(true)
+    setIframeKey((prev) => prev + 1)
+  }
 
   const reloadIframe = () => {
     setIsLoading(true)
@@ -87,27 +223,68 @@ export default function WebsiteShowcase() {
       clearTimeout(t1)
       clearTimeout(t2)
     }
-  }, [activeMode, calcScales])
+  }, [activeMode, selectedWebsiteId, calcScales])
 
   return (
     <section id="website" className="relative py-20 sm:py-28 overflow-hidden theme-main-bg theme-text-main border-t theme-border">
-      
       {/* Subtle 3D Ambient Backdrop Glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] sm:w-[900px] sm:h-[900px] rounded-full opacity-10 pointer-events-none blur-3xl"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] sm:w-[900px] sm:h-[900px] rounded-full opacity-10 pointer-events-none blur-3xl transition-colors duration-700"
         style={{
-          background: 'radial-gradient(circle, var(--accent) 0%, transparent 70%)',
+          background: `radial-gradient(circle, ${currentWebsite.accentColor} 0%, transparent 70%)`,
         }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-        
+        {/* Website Selector Tabs Bar */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 p-2 rounded-2xl bg-black/50 border theme-border backdrop-blur-md">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 px-2 py-1 flex items-center gap-1.5 shrink-0">
+            <Globe size={13} className="text-emerald-400" />
+            <span>{language === 'bn' ? 'পোর্টফোলিও ওয়েবসাইট:' : 'PORTFOLIO WEBSITES:'}</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {websites.map((site) => {
+              const isSelected = site.id === currentWebsite.id
+              return (
+                <button
+                  key={site.id}
+                  onClick={() => handleSelectWebsite(site.id)}
+                  className={`px-4 py-2 rounded-xl text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer border ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-emerald-500/25 via-emerald-500/15 to-transparent border-emerald-400 text-white shadow-lg shadow-emerald-500/20 scale-[1.02]'
+                      : 'border-white/10 bg-white/5 text-slate-400 hover:text-white hover:border-white/25 hover:bg-white/10'
+                  }`}
+                >
+                  {site.icon === 'shopping' ? (
+                    <ShoppingBag size={14} className={isSelected ? 'text-emerald-400' : 'text-slate-400'} />
+                  ) : (
+                    <Car size={14} className={isSelected ? 'text-cyan-400' : 'text-slate-400'} />
+                  )}
+                  <span className="font-semibold text-xs sm:text-sm">
+                    {language === 'bn' ? site.nameBn : site.name}
+                  </span>
+                  <span
+                    className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded-full ${
+                      isSelected
+                        ? 'bg-emerald-500 text-slate-950 font-black'
+                        : 'bg-white/10 text-slate-400'
+                    }`}
+                  >
+                    {language === 'bn' ? site.tabBadgeBn : site.tabBadge}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          key={`header-${currentWebsite.id}`}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 border-b theme-border pb-5"
         >
           <div>
@@ -115,15 +292,18 @@ export default function WebsiteShowcase() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-1.5">
                 <Globe size={13} />
-                <span>{t.website.badge} • LIVE DEMO</span>
+                <span>{language === 'bn' ? currentWebsite.badgeBn : currentWebsite.badge}</span>
               </p>
             </div>
             <h2 className="font-billboard text-3xl xs:text-4xl sm:text-5xl theme-text-main tracking-wide">
-              {language === 'bn' ? 'কারবুক ওয়েব প্ল্যাটফর্ম' : 'CARBOOK WEB PLATFORM'}
+              {language === 'bn' ? currentWebsite.brandTitleBn : currentWebsite.brandTitle}
             </h2>
+            <p className="text-xs sm:text-sm theme-text-muted max-w-2xl mt-1.5 font-mono">
+              {language === 'bn' ? currentWebsite.taglineBn : currentWebsite.tagline}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <a
               href={liveUrl}
               target="_blank"
@@ -131,7 +311,10 @@ export default function WebsiteShowcase() {
               className="btn-theme-primary px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider font-bold flex items-center gap-1.5 shadow-lg group cursor-pointer"
             >
               <span>{t.website.visitSite}</span>
-              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight
+                size={14}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
             </a>
 
             <button
@@ -148,7 +331,6 @@ export default function WebsiteShowcase() {
         {/* 3D Mode Selector Pills */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 p-2 rounded-2xl bg-black/60 border border-white/10 backdrop-blur-md">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-            
             <button
               onClick={() => setActiveMode('3d-studio')}
               className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
@@ -207,7 +389,7 @@ export default function WebsiteShowcase() {
               rel="noopener noreferrer"
               className="text-emerald-400 hover:underline truncate font-semibold"
             >
-              https://www.carbookbd.com/
+              {currentWebsite.url}
             </a>
           </div>
         </div>
@@ -217,7 +399,7 @@ export default function WebsiteShowcase() {
         {/* ------------------------------------------------------------------ */}
         {activeMode === '3d-studio' && (
           <motion.div
-            key="3d-studio"
+            key={`studio-${currentWebsite.id}-${iframeKey}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -226,7 +408,6 @@ export default function WebsiteShowcase() {
           >
             {/* Unified 3D Stage */}
             <div className="relative w-full max-w-5xl flex items-center justify-center">
-              
               {/* BACKDROP/CENTER: 3D LAPTOP FRAME */}
               <div
                 className="relative z-10 w-full max-w-4xl rounded-t-[26px] sm:rounded-t-[34px] border-[5px] sm:border-[7px] border-[#27272a] bg-[#0c0c0e] p-2 sm:p-3 shadow-[0_25px_60px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:scale-[1.01]"
@@ -249,7 +430,7 @@ export default function WebsiteShowcase() {
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/60 border border-white/10 text-[10px] font-mono text-slate-300 truncate max-w-[260px] sm:max-w-xs">
                     <Lock size={10} className="text-emerald-400 shrink-0" />
-                    <span className="truncate">https://www.carbookbd.com/</span>
+                    <span className="truncate">{currentWebsite.url}</span>
                   </div>
                   <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white" title="Open Full">
                     <ExternalLink size={12} />
@@ -263,10 +444,10 @@ export default function WebsiteShowcase() {
                   style={{ height: `${800 * laptopScale}px` }}
                 >
                   <iframe
-                    key={`studio-laptop-${iframeKey}`}
+                    key={`studio-laptop-${currentWebsite.id}-${iframeKey}`}
                     src={liveUrl}
                     scrolling="no"
-                    title="Carbook 3D Studio Desktop View"
+                    title={`${currentWebsite.name} 3D Studio Desktop View`}
                     className="absolute top-0 left-0 border-0 pointer-events-auto"
                     style={{
                       width: '1280px',
@@ -302,7 +483,6 @@ export default function WebsiteShowcase() {
               >
                 {/* Modern Android Flagship Frame */}
                 <div className="w-full rounded-[38px] sm:rounded-[44px] border-[3.5px] sm:border-[4.5px] border-[#2c2d30] bg-[#0c0d0e] p-1.5 sm:p-2 shadow-[0_30px_70px_rgba(0,0,0,0.95)] ring-1 ring-emerald-500/30 group-hover:ring-emerald-400 group-hover:scale-105 transition-all duration-300 relative">
-                  
                   {/* Android Hardware Side Buttons */}
                   <div className="absolute -right-[4.5px] top-14 w-[2.5px] h-7 rounded-r bg-[#3f3f46]" />
                   <div className="absolute -right-[4.5px] top-24 w-[2.5px] h-12 rounded-r bg-[#3f3f46]" />
@@ -312,11 +492,10 @@ export default function WebsiteShowcase() {
 
                   {/* Inner Screen Display */}
                   <div className="w-full rounded-[28px] sm:rounded-[34px] overflow-hidden bg-white flex flex-col relative shadow-inner">
-                    
                     {/* Native Android Status Bar with Centered Punch-Hole Camera */}
                     <div className="w-full h-5 sm:h-5.5 px-3 flex items-center justify-between text-[9px] font-mono select-none bg-white text-stone-800 z-20 flex-shrink-0 pt-0.5 border-b border-stone-100">
                       <span className="font-bold text-[9px] text-stone-800">9:41</span>
-                      
+
                       {/* Centered Android Punch-Hole Camera Dot */}
                       <div className="w-2.5 h-2.5 rounded-full bg-black flex items-center justify-center border border-neutral-700 shadow-inner">
                         <span className="w-1 h-1 rounded-full bg-[#18181b]" />
@@ -341,7 +520,7 @@ export default function WebsiteShowcase() {
                       <iframe
                         src={liveUrl}
                         scrolling="no"
-                        title="Carbook 3D Studio Android View"
+                        title={`${currentWebsite.name} 3D Studio Android View`}
                         className="absolute top-0 left-0 border-0 pointer-events-none"
                         style={{
                           width: '390px',
@@ -354,7 +533,7 @@ export default function WebsiteShowcase() {
                         }}
                         loading="lazy"
                       />
-                      
+
                       {/* Hover Click-to-Zoom Indicator */}
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-2 text-center pointer-events-none">
                         <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 font-bold text-[9px] font-mono uppercase tracking-wider mb-1 flex items-center gap-1 shadow-md">
@@ -390,7 +569,7 @@ export default function WebsiteShowcase() {
               >
                 <div className="w-full rounded-[32px] sm:rounded-[38px] border-[5px] border-[#27272a] bg-[#0c0c0e] p-2 shadow-[0_30px_60px_rgba(0,0,0,0.85)] ring-1 ring-white/10 group-hover:ring-emerald-400 group-hover:scale-105 transition-all duration-300">
                   <div className="w-2 h-2 rounded-full bg-black border border-neutral-700 mx-auto mb-1.5" />
-                  
+
                   <div
                     ref={studioTabletRef}
                     className="w-full overflow-hidden bg-white relative rounded-[20px]"
@@ -401,7 +580,7 @@ export default function WebsiteShowcase() {
                     <iframe
                       src={liveUrl}
                       scrolling="no"
-                      title="Carbook 3D Studio Tablet View"
+                      title={`${currentWebsite.name} 3D Studio Tablet View`}
                       className="absolute top-0 left-0 border-0 pointer-events-none"
                       style={{
                         width: '768px',
@@ -426,7 +605,6 @@ export default function WebsiteShowcase() {
                   <div className="w-20 h-1 rounded-full bg-neutral-600 mx-auto mt-1.5" />
                 </div>
               </motion.div>
-
             </div>
           </motion.div>
         )}
@@ -436,7 +614,7 @@ export default function WebsiteShowcase() {
         {/* ------------------------------------------------------------------ */}
         {activeMode === 'phone' && (
           <motion.div
-            key="phone"
+            key={`phone-${currentWebsite.id}-${iframeKey}`}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
@@ -458,11 +636,10 @@ export default function WebsiteShowcase() {
 
               {/* Inner Screen */}
               <div className="w-full rounded-[32px] sm:rounded-[38px] overflow-hidden bg-white flex flex-col relative shadow-inner">
-                
                 {/* Android Status Bar with Centered Punch-Hole Camera */}
                 <div className="w-full h-6 px-3.5 flex items-center justify-between text-[10px] font-mono select-none bg-white text-stone-800 z-20 flex-shrink-0 border-b border-stone-100">
                   <span className="font-bold text-[10px] text-stone-900">9:41</span>
-                  
+
                   {/* Centered Android Punch-Hole Camera */}
                   <div className="w-3 h-3 rounded-full bg-black flex items-center justify-center border border-neutral-700 shadow-inner">
                     <span className="w-1 h-1 rounded-full bg-[#1e293b]" />
@@ -485,10 +662,10 @@ export default function WebsiteShowcase() {
                   }}
                 >
                   <iframe
-                    key={`phone-mode-${iframeKey}`}
+                    key={`phone-mode-${currentWebsite.id}-${iframeKey}`}
                     src={liveUrl}
                     scrolling="no"
-                    title="Carbook Mobile Website Live"
+                    title={`${currentWebsite.name} Mobile Website Live`}
                     onLoad={() => setIsLoading(false)}
                     className="absolute top-0 left-0 border-0 pointer-events-auto"
                     style={{
@@ -513,7 +690,11 @@ export default function WebsiteShowcase() {
 
             <p className="mt-4 text-xs font-mono text-slate-400 flex items-center gap-2">
               <FaAndroid className="text-[#3ddc84]" size={14} />
-              <span>Flagship Android View • Live Interactive Mobile Responsive Engine</span>
+              <span>
+                {language === 'bn'
+                  ? 'অ্যান্ড্রয়েড ফোন মোড • লাইভ রেসপনসিভ মোবাইল ইন্টারফেস'
+                  : 'Flagship Android View • Live Interactive Mobile Responsive Engine'}
+              </span>
             </p>
           </motion.div>
         )}
@@ -523,7 +704,7 @@ export default function WebsiteShowcase() {
         {/* ------------------------------------------------------------------ */}
         {activeMode === 'laptop' && (
           <motion.div
-            key="laptop"
+            key={`laptop-${currentWebsite.id}-${iframeKey}`}
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
@@ -542,9 +723,9 @@ export default function WebsiteShowcase() {
                 </div>
                 <div className="flex items-center gap-1.5 px-4 py-0.5 rounded-full bg-black/60 border border-white/10 text-[10px] font-mono text-slate-300 max-w-md truncate">
                   <Lock size={10} className="text-emerald-400 shrink-0" />
-                  <span className="truncate">https://www.carbookbd.com/</span>
+                  <span className="truncate">{currentWebsite.url}</span>
                 </div>
-                <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white" title="Open in new tab">
                   <ExternalLink size={12} />
                 </a>
               </div>
@@ -555,10 +736,10 @@ export default function WebsiteShowcase() {
                 style={{ height: `${780 * laptopScale}px` }}
               >
                 <iframe
-                  key={`laptop-mode-${iframeKey}`}
+                  key={`laptop-mode-${currentWebsite.id}-${iframeKey}`}
                   src={liveUrl}
                   scrolling="no"
-                  title="Carbook Desktop Website Live"
+                  title={`${currentWebsite.name} Desktop Website Live`}
                   onLoad={() => setIsLoading(false)}
                   className="absolute top-0 left-0 border-0 pointer-events-auto"
                   style={{
@@ -586,7 +767,7 @@ export default function WebsiteShowcase() {
         {/* ------------------------------------------------------------------ */}
         {activeMode === 'tablet' && (
           <motion.div
-            key="tablet"
+            key={`tablet-${currentWebsite.id}-${iframeKey}`}
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
@@ -598,7 +779,9 @@ export default function WebsiteShowcase() {
               </div>
 
               <div className="w-full h-7 bg-[#18181b] rounded-t-xl px-3 flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
-                <span className="text-emerald-400 flex items-center gap-1"><Lock size={10} /> carbookbd.com</span>
+                <span className="text-emerald-400 flex items-center gap-1">
+                  <Lock size={10} /> {currentWebsite.displayUrl}
+                </span>
                 <span className="text-[9px] text-slate-500 uppercase font-bold">iPad Pro (768px)</span>
               </div>
 
@@ -608,10 +791,10 @@ export default function WebsiteShowcase() {
                 style={{ height: `${940 * tabletScale}px` }}
               >
                 <iframe
-                  key={`tablet-mode-${iframeKey}`}
+                  key={`tablet-mode-${currentWebsite.id}-${iframeKey}`}
                   src={liveUrl}
                   scrolling="no"
-                  title="Carbook Tablet Live"
+                  title={`${currentWebsite.name} Tablet Live`}
                   onLoad={() => setIsLoading(false)}
                   className="absolute top-0 left-0 border-0 pointer-events-auto"
                   style={{
@@ -633,48 +816,19 @@ export default function WebsiteShowcase() {
         )}
 
         {/* Architecture Highlights Below Devices */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div className="p-4 rounded-2xl border theme-border bg-black/40 space-y-1">
-            <span className="text-emerald-400 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 size={13} />
-              <span>Full-Stack Web</span>
-            </span>
-            <p className="text-xs theme-text-muted">
-              Next.js &amp; Node.js high-performance web platform live on www.carbookbd.com
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl border theme-border bg-black/40 space-y-1">
-            <span className="text-emerald-400 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 size={13} />
-              <span>100% Responsive</span>
-            </span>
-            <p className="text-xs theme-text-muted">
-              Pixel-perfect UI engineered for Desktop Laptop, Tablet iPad &amp; Smartphones
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl border theme-border bg-black/40 space-y-1">
-            <span className="text-emerald-400 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 size={13} />
-              <span>Real-Time Engine</span>
-            </span>
-            <p className="text-xs theme-text-muted">
-              Intercity car booking, multi-stop routing &amp; automated rate calculation
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl border theme-border bg-black/40 space-y-1">
-            <span className="text-emerald-400 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 size={13} />
-              <span>Cloud VPS Hosted</span>
-            </span>
-            <p className="text-xs theme-text-muted">
-              Secured with SSL, Nginx reverse proxy &amp; 99.9% uptime cloud architecture
-            </p>
-          </div>
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          {currentWebsite.highlights.map((h, index) => (
+            <div key={index} className="p-4 rounded-2xl border theme-border bg-black/40 space-y-1 hover:border-emerald-500/30 transition-colors">
+              <span className="text-emerald-400 font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-1.5">
+                <CheckCircle2 size={13} />
+                <span>{language === 'bn' ? h.titleBn : h.title}</span>
+              </span>
+              <p className="text-xs theme-text-muted leading-relaxed">
+                {language === 'bn' ? h.descBn : h.desc}
+              </p>
+            </div>
+          ))}
         </div>
-
       </div>
     </section>
   )
