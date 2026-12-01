@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowUp, Mail, Phone, MapPin, CreditCard } from 'lucide-react'
+import { ArrowUp, Mail, Phone, MapPin, CreditCard, FileText } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaThreads, FaWhatsapp, FaLinkedinIn, FaGithub } from 'react-icons/fa6'
 import FiverrLogo from '@/components/FiverrLogo'
 import { useLanguage } from '@/context/LanguageContext'
@@ -143,6 +143,7 @@ export default function Footer() {
               {[
                 { label: t.nav.home, href: '#hero' },
                 { label: t.nav.about, href: '#about' },
+                { label: language === 'bn' ? 'রিজিউমি ও সিভি' : 'Resume & CV', href: '#resume-cv' },
                 { label: t.nav.apps, href: '#apps' },
                 { label: t.nav.website, href: '#website' },
                 { label: language === 'bn' ? 'গিটহাব' : 'GitHub', href: '#github' },
@@ -157,6 +158,20 @@ export default function Footer() {
                   {item.label}
                 </a>
               ))}
+              <Link
+                href="/resume"
+                className="hover:theme-text-main transition-colors text-emerald-500 font-semibold flex items-center gap-1"
+              >
+                <FileText size={12} />
+                <span>{language === 'bn' ? 'রিজিউমি পেজ ↗' : 'View Resume ↗'}</span>
+              </Link>
+              <Link
+                href="/cv"
+                className="hover:theme-text-main transition-colors text-emerald-500 font-semibold flex items-center gap-1"
+              >
+                <FileText size={12} />
+                <span>{language === 'bn' ? 'সিভি পেজ ↗' : 'View CV ↗'}</span>
+              </Link>
               <Link
                 href="/pay"
                 className="hover:theme-text-main transition-colors text-emerald-500 font-bold flex items-center gap-1.5 col-span-2 pt-1 border-t theme-border text-xs"

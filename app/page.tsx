@@ -5,6 +5,7 @@ import { LanguageProvider } from '@/context/LanguageContext'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
+import ResumeCvSection from '@/components/ResumeCvSection'
 import Projects from '@/components/Projects'
 import AppShowcase from '@/components/AppShowcase'
 import AppBannerShowcase from '@/components/AppBannerShowcase'
@@ -31,6 +32,7 @@ export default function Home() {
           <main className="relative overflow-x-hidden">
             <Hero />
             <About />
+            <ResumeCvSection />
             <AppShowcase />
             <AppBannerShowcase />
             <WebsiteShowcase />

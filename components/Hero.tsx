@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowDown, MapPin, Sparkles, ArrowUpRight, Mail, Phone } from 'lucide-react'
+import { ArrowDown, MapPin, Sparkles, ArrowUpRight, Mail, Phone, FileText, Download } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaThreads, FaWhatsapp, FaLinkedinIn, FaGithub } from 'react-icons/fa6'
 import FiverrLogo from '@/components/FiverrLogo'
 import Image from 'next/image'
@@ -185,6 +186,34 @@ export default function Hero() {
                 >
                   <FiverrLogo size={18} />
                   <span>Fiverr</span>
+                </a>
+              </div>
+
+              {/* Quick Resume & CV Pills (Mobile) */}
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <Link
+                  href="/resume"
+                  className="px-2.5 py-1 rounded-lg border theme-border text-[9px] xs:text-[10px] font-mono font-bold theme-text-main hover:border-emerald-500 transition-colors inline-flex items-center gap-1"
+                  style={{ backgroundColor: 'var(--bg-card)' }}
+                >
+                  <FileText size={10} className="theme-text-accent" />
+                  <span>Resume</span>
+                </Link>
+                <Link
+                  href="/cv"
+                  className="px-2.5 py-1 rounded-lg border theme-border text-[9px] xs:text-[10px] font-mono font-bold theme-text-main hover:border-emerald-500 transition-colors inline-flex items-center gap-1"
+                  style={{ backgroundColor: 'var(--bg-card)' }}
+                >
+                  <FileText size={10} className="theme-text-accent" />
+                  <span>CV</span>
+                </Link>
+                <a
+                  href="/resume.pdf"
+                  download="Md_Mominul_Islam_Resume.pdf"
+                  className="px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 text-[9px] xs:text-[10px] font-mono font-bold inline-flex items-center gap-1"
+                >
+                  <Download size={10} />
+                  <span>PDF</span>
                 </a>
               </div>
             </motion.div>
@@ -442,6 +471,40 @@ export default function Hero() {
               >
                 <FiverrLogo size={22} />
                 <span>Hire on Fiverr</span>
+              </a>
+            </motion.div>
+
+            {/* Quick Resume & CV Access Bar (Desktop) */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              className="flex flex-wrap items-center gap-2 pt-0.5"
+            >
+              <Link
+                href="/resume"
+                className="px-3 py-1.5 rounded-xl border theme-border text-[11px] font-mono font-bold theme-text-main hover:border-emerald-500 transition-all inline-flex items-center gap-1.5"
+                style={{ backgroundColor: 'var(--bg-card)' }}
+              >
+                <FileText size={12} className="theme-text-accent" />
+                <span>{language === 'bn' ? 'রিজিউমি দেখুন' : 'View Resume'}</span>
+              </Link>
+              <Link
+                href="/cv"
+                className="px-3 py-1.5 rounded-xl border theme-border text-[11px] font-mono font-bold theme-text-main hover:border-emerald-500 transition-all inline-flex items-center gap-1.5"
+                style={{ backgroundColor: 'var(--bg-card)' }}
+              >
+                <FileText size={12} className="theme-text-accent" />
+                <span>{language === 'bn' ? 'সিভি দেখুন' : 'View CV'}</span>
+              </Link>
+              <a
+                href="/resume.pdf"
+                download="Md_Mominul_Islam_Resume.pdf"
+                className="px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-black transition-all text-[11px] font-mono font-bold inline-flex items-center gap-1.5"
+              >
+                <Download size={12} />
+                <span>Resume PDF</span>
               </a>
             </motion.div>
 

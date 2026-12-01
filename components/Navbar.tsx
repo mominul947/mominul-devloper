@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowUpRight, CreditCard } from 'lucide-react'
+import { Menu, X, ArrowUpRight, CreditCard, FileText } from 'lucide-react'
 import { FaWhatsapp, FaGithub } from 'react-icons/fa6'
 import FiverrLogo from '@/components/FiverrLogo'
 import { useLanguage } from '@/context/LanguageContext'
@@ -17,6 +17,7 @@ export default function Navbar() {
   const navItems = [
     { label: t.nav.home, href: '#hero' },
     { label: t.nav.about, href: '#about' },
+    { label: language === 'bn' ? 'সিভি / রিজিউমি' : 'Resume / CV', href: '#resume-cv' },
     { label: t.nav.apps, href: '#apps' },
     { label: t.nav.website, href: '#website' },
     { label: language === 'bn' ? 'গিটহাব' : 'GitHub', href: '#github' },
@@ -31,7 +32,7 @@ export default function Navbar() {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 30)
 
-          const sections = ['hero', 'about', 'apps', 'app-banners', 'website', 'github', 'projects', 'contact']
+          const sections = ['hero', 'about', 'resume-cv', 'apps', 'app-banners', 'website', 'github', 'projects', 'contact']
           for (let i = sections.length - 1; i >= 0; i--) {
             const sec = sections[i]
             const el = document.getElementById(sec)
@@ -232,6 +233,25 @@ export default function Navbar() {
               </div>
 
               <div className="pt-3 border-t theme-border flex flex-col gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/resume"
+                    onClick={() => setMobileOpen(false)}
+                    className="py-2.5 rounded-full text-center text-xs font-mono btn-theme-secondary flex items-center justify-center gap-1.5 font-bold"
+                  >
+                    <FileText size={14} />
+                    <span>Resume</span>
+                  </Link>
+                  <Link
+                    href="/cv"
+                    onClick={() => setMobileOpen(false)}
+                    className="py-2.5 rounded-full text-center text-xs font-mono btn-theme-secondary flex items-center justify-center gap-1.5 font-bold"
+                  >
+                    <FileText size={14} />
+                    <span>CV (2 Pages)</span>
+                  </Link>
+                </div>
+
                 <Link
                   href="/pay"
                   onClick={() => setMobileOpen(false)}

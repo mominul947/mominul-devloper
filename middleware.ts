@@ -197,6 +197,8 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  const isPdf = pathname.toLowerCase().endsWith('.pdf')
+
   // 4. Handle Subdomain Routing (e.g. pay.mominul.dev, apps.mominul.dev)
   const hostname = request.headers.get('host') || ''
   if (hostname.startsWith('pay.')) {
@@ -204,7 +206,7 @@ export function middleware(request: NextRequest) {
     if (url.pathname === '/') {
       url.pathname = '/pay'
       const response = NextResponse.rewrite(url)
-      applySecurityHeaders(response)
+      applySecurityHeaders(response, isPdf)
       return response
     }
   }
@@ -214,19 +216,19 @@ export function middleware(request: NextRequest) {
     if (url.pathname === '/') {
       url.pathname = '/apps'
       const response = NextResponse.rewrite(url)
-      applySecurityHeaders(response)
+      applySecurityHeaders(response, isPdf)
       return response
     }
   }
 
   const response = NextResponse.next()
-  applySecurityHeaders(response)
+  applySecurityHeaders(response, isPdf)
   return response
 }
 
-function applySecurityHeaders(res: NextResponse) {
+function applySecurityHeaders(res: NextResponse, allowSameOriginFrame = false) {
   // Hardened Anti-Clickjacking, MIME Sniffing & Privacy Headers
-  res.headers.set('X-Frame-Options', 'DENY')
+  res.headers.set('X-Frame-Options', allowSameOriginFrame ? 'SAMEORIGIN' : 'DENY')
   res.headers.set('X-Content-Type-Options', 'nosniff')
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   res.headers.set('X-XSS-Protection', '1; mode=block')
