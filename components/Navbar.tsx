@@ -17,7 +17,7 @@ export default function Navbar() {
   const navItems = [
     { label: t.nav.home, href: '#hero' },
     { label: t.nav.about, href: '#about' },
-    { label: language === 'bn' ? 'সিভি / রিজিউমি' : 'Resume / CV', href: '#resume-cv' },
+    { label: language === 'bn' ? 'রিজিউমি' : 'Resume', href: '#resume-cv' },
     { label: t.nav.apps, href: '#apps' },
     { label: t.nav.website, href: '#website' },
     { label: language === 'bn' ? 'গিটহাব' : 'GitHub', href: '#github' },
@@ -93,14 +93,14 @@ export default function Navbar() {
           </button>
 
           {/* Center Navigation Links (Visible on large screens) */}
-          <nav className="hidden md:flex items-center gap-1 xl:gap-2 text-xs font-mono tracking-wider uppercase flex-shrink-0">
+          <nav className="hidden md:flex items-center gap-0.5 xl:gap-1 text-[11px] xl:text-xs font-mono tracking-wider uppercase flex-shrink-0">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.slice(1)
               return (
                 <button
                   key={item.href}
                   onClick={() => scrollTo(item.href)}
-                  className="relative py-1.5 px-2.5 xl:px-3 rounded-full transition-all cursor-pointer font-semibold whitespace-nowrap"
+                  className="relative py-1.5 px-2 xl:px-2.5 rounded-full transition-all cursor-pointer font-semibold whitespace-nowrap"
                   style={{
                     color: isActive ? 'var(--accent)' : 'var(--text-muted)',
                     backgroundColor: isActive ? 'var(--accent-subtle)' : 'transparent',
@@ -113,7 +113,7 @@ export default function Navbar() {
           </nav>
 
           {/* Action CTAs & Language Switcher */}
-          <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
+          <div className="hidden sm:flex items-center gap-1.5 flex-shrink-0">
             {/* Online Payment Link (Navigates to /pay Payment Gateway) */}
             <Link
               href="/pay"
