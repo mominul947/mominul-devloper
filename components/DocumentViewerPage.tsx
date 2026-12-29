@@ -181,7 +181,7 @@ function DocumentViewerContent({ mode }: { mode: DocMode }) {
                       isResume ? 'text-teal-700' : 'text-slate-200'
                     }`}
                   >
-                    Full-Stack Software Engineer &amp; Mobile Application Architect
+                    Python &amp; Full-Stack Developer (JavaScript / TypeScript) &amp; Mobile App Architect
                   </p>
                   <p
                     className={`text-xs mt-1.5 flex items-center gap-1.5 ${
@@ -190,8 +190,7 @@ function DocumentViewerContent({ mode }: { mode: DocMode }) {
                   >
                     <MapPin size={12} />
                     <span>
-                      Bogura Sadar, Bangladesh (UTC+6) • Open to Global Remote
-                      Full-Time &amp; Contract Roles
+                      Bogura Sadar, Bangladesh (UTC+6) • Work Mode: 100% Remote • Employment: Full-Time | Contract • Payment: Hourly Paid
                     </span>
                   </p>
                 </div>
@@ -283,15 +282,17 @@ function DocumentViewerContent({ mode }: { mode: DocMode }) {
                     : 'Executive Profile & Engineering Philosophy'}
                 </h2>
                 <p className="text-slate-700 text-[13px] sm:text-sm">
-                  Results-driven Full-Stack Software Engineer and Mobile App
-                  Architect with 2+ years of hands-on production experience
-                  delivering 50+ projects for 25+ international clients.
-                  Specialized in high-performance 60fps cross-platform &amp;
-                  native Android applications (Flutter, Kotlin, Jetpack Compose,
-                  React Native), modern web platforms (Next.js 14, TypeScript,
-                  React), and scalable backend APIs (Node.js, Laravel, FastAPI,
-                  PostgreSQL, MongoDB) deployed on hardened Linux VPS &amp;
-                  cloud infrastructure.
+                  Results-driven <strong>Python &amp; Full-Stack Developer (JavaScript / TypeScript)</strong> and
+                  Mobile App Architect with 2+ years of hands-on production
+                  experience delivering 50+ projects for 25+ international
+                  clients. Specialized in scalable Python backends (FastAPI,
+                  Django, Flask), modern JavaScript/TypeScript web platforms
+                  (Next.js 14, React, Node.js, Express.js), high-performance
+                  60fps mobile applications (Flutter, Kotlin, React Native), and
+                  PostgreSQL/MongoDB systems deployed on hardened Linux VPS &amp;
+                  cloud infrastructure. Available immediately for{' '}
+                  <strong>100% Remote, Full-Time / Contract, Hourly Paid</strong>{' '}
+                  engineering roles.
                 </p>
 
                 {!isResume && (
@@ -337,29 +338,29 @@ function DocumentViewerContent({ mode }: { mode: DocMode }) {
                 <div className="grid sm:grid-cols-2 gap-2.5 text-xs">
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                     <span className="font-bold text-slate-900 block mb-0.5">
+                      Python &amp; Backend APIs
+                    </span>
+                    <span className="text-slate-700">
+                      Python (FastAPI, Django, Flask), Node.js, Express.js,
+                      Laravel (PHP), REST APIs, WebSockets, MQTT, JWT / OAuth
+                    </span>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span className="font-bold text-slate-900 block mb-0.5">
+                      Full-Stack Frontend (JS / TS)
+                    </span>
+                    <span className="text-slate-700">
+                      JavaScript (ES6+), TypeScript, Next.js 14, React,
+                      Tailwind CSS, HTML5, CSS3, Framer Motion, Three.js, Figma
+                    </span>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span className="font-bold text-slate-900 block mb-0.5">
                       Mobile Engineering
                     </span>
                     <span className="text-slate-700">
                       Flutter, Dart, Android Native (Kotlin, Jetpack Compose),
                       React Native, Google Play Release (AAB/APK), FCM
-                    </span>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <span className="font-bold text-slate-900 block mb-0.5">
-                      Frontend &amp; UI
-                    </span>
-                    <span className="text-slate-700">
-                      Next.js 14, React, TypeScript, JavaScript, Tailwind CSS,
-                      HTML5, CSS3, Framer Motion, Three.js, Figma
-                    </span>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                    <span className="font-bold text-slate-900 block mb-0.5">
-                      Backend &amp; Real-Time APIs
-                    </span>
-                    <span className="text-slate-700">
-                      Node.js, Express.js, Laravel (PHP), Python (FastAPI,
-                      Django, Flask), REST APIs, WebSockets, MQTT, JWT / OAuth
                     </span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
@@ -650,8 +651,8 @@ function DocumentViewerContent({ mode }: { mode: DocMode }) {
                     Working), Bengali (Native)
                   </p>
                   <p>
-                    • <strong>Availability:</strong> Immediate onboarding for
-                    Full-Time Remote, Contract &amp; Freelance roles (UTC+6,
+                    • <strong>Work Mode &amp; Employment:</strong> 100% Remote
+                    | Full-Time &amp; Contract | Hourly Paid (UTC+6, flexible
                     global overlap).
                   </p>
                 </div>

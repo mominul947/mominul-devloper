@@ -55,15 +55,15 @@ const DOCUMENTS: DocumentItem[] = [
     bestFor: 'Best for LinkedIn & Remote Job Applications',
     bestForBn: 'LinkedIn ও রিমোট জব অ্যাপ্লাইয়ের জন্য সেরা',
     highlights: [
+      'Python (FastAPI, Django, Flask) + Full-Stack (JavaScript / TypeScript)',
+      'Work Mode: 100% Remote • Full-Time | Contract • Hourly Paid Ready',
       'Quantified summary: 2+ years, 50+ projects, 25+ global clients',
-      'Grouped ATS skills: Flutter, Kotlin, Next.js 14, Node.js, FastAPI',
-      'Work history: TechNova Solutions & Freelance, PixelCraft Agency',
       'Live links: Carbook (10K+ Play Store), ZENLOOK, Repairmate Pro',
     ],
     highlightsBn: [
+      'Python (FastAPI, Django, Flask) + Full-Stack (JavaScript / TypeScript)',
+      'কাজের ধরন: ১০০% রিমোট • ফুল-টাইম | কন্ট্রাক্ট • আওয়ারলি পেইড রেডি',
       'প্রোফাইল সামারি: ২+ বছর অভিজ্ঞতা, ৫০+ প্রজেক্ট, ২৫+ ক্লায়েন্ট',
-      'ATS স্কিল ম্যাট্রিক্স: Flutter, Kotlin, Next.js 14, Node.js, FastAPI',
-      'কর্মঅভিজ্ঞতা: TechNova Solutions ও PixelCraft Agency',
       'লাইভ লিংকসহ প্রজেক্ট: Carbook (10K+), ZENLOOK, Repairmate Pro',
     ],
   },
@@ -144,8 +144,8 @@ export default function ResumeCvSection() {
               <Globe size={13} className="theme-text-accent" />
               <span>
                 {language === 'bn'
-                  ? 'রিমোট ও ইন্টারন্যাশনাল জব রেডি'
-                  : 'REMOTE & GLOBAL HIRING READY'}
+                  ? '১০০% রিমোট • ফুল-টাইম / কন্ট্রাক্ট • আওয়ারলি পেইড রেডি'
+                  : '100% REMOTE • FULL-TIME / CONTRACT • HOURLY PAID READY'}
               </span>
             </span>
           </div>
